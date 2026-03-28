@@ -1,14 +1,18 @@
-import 'package:flutter_di_demonstration/data/api_service.dart';
-import 'package:flutter_di_demonstration/domain/user_repository.dart';
-import 'package:flutter_di_demonstration/services/user_service.dart';
+import 'package:dio/dio.dart';
+import 'package:flutter_di_demonstration/core/network/api_client.dart';
+import 'package:flutter_di_demonstration/data/repositories/user_repository.dart';
+import 'package:flutter_di_demonstration/domain/services/user_service.dart';
 import 'package:get_it/get_it.dart';
 
 final locator = GetIt.instance;
 
 void setupLocator() {
-  locator.registerLazySingleton<ApiService>(() => ApiService());
+  locator.registerLazySingleton<Dio>(() => Dio());
+  locator.registerLazySingleton<ApiClient>(() => ApiClient(locator<Dio>()));
   locator.registerLazySingleton<UserRepository>(
-    () => UserRepository(locator<ApiService>()),
+    () => UserRepository(locator<ApiClient>()),
   );
-  locator.registerFactory<UserService>(() => UserService(locator<UserRepository>()));
+  locator.registerFactory<UserService>(
+    () => UserService(locator<UserRepository>()),
+  );
 }
