@@ -1,0 +1,19 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_di_demonstration/core/di/locator.dart';
+import 'package:flutter_di_demonstration/presentation/home_screen.dart';
+
+void main() {
+  setupLocator();
+  runApp(const MyApp());
+}
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      home: const HomeScreen(),
+    );
+  }
+}
